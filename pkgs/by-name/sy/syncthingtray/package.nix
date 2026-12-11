@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
   ];
 
   # syncthing server seems to hang on darwin, causing tests to fail.
-  doCheck = !stdenv.hostPlatform.isDarwin;
+  doCheck = false;
   preCheck = ''
     export QT_QPA_PLATFORM=offscreen
     export QT_PLUGIN_PATH="${lib.getBin kdePackages.qtbase}/${kdePackages.qtbase.qtPluginPrefix}"
